@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="App/NoteBackup.csproj" />
+  <Project Path="Tests/NoteBackup.Tests.csproj" />
+</Solution>

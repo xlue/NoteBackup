@@ -2,10 +2,22 @@
 
 **开机登录后自动备份到百度网盘，备份完成就退出。**
 
+## [下载 NoteBackup.exe · Windows x64](https://github.com/xlue/NoteBackup/releases/latest/download/NoteBackup.exe)
+
+**单文件免安装版，已包含 .NET 桌面运行时。** 下载后双击即可启动，无需安装 SDK 或单独下载运行时。[查看版本说明和 SHA-256 校验值](https://github.com/xlue/NoteBackup/releases/latest)
+
+1. 将 `NoteBackup.exe` 保存到长期使用的位置，放在笔记目录之外。启用自动备份后请保留这个文件。
+2. 双击打开，选择要备份的文件夹并确认。核对主窗口显示的路径、文件数量和大小。程序会记住这次选择，目前只支持一个源目录。
+3. 按[百度网盘设置指南](HELP.md)创建自己的百度应用并授权，核对网盘位置后点击「立即备份并退出」。
+
+首次启动可能需要几秒。若从版本页面下载，请在 **Assets** 下选择 **NoteBackup.exe**。标为 **Source code** 的压缩包供开发者使用。
+
+## 主要特点
+
 - **支持百度网盘**　选择一个 Windows 文件夹，就能把 Markdown 笔记、Obsidian 文件库或其他文档备份到自己的百度网盘。首次备份后，只上传新增或修改过的文件。
 - **用完即关，不在后台常驻**　启用自动备份后，每天首次登录 Windows 时运行一次。备份成功后程序自动退出，释放所占内存。当天再次开机登录会跳过已完成的自动备份，随时可以手动备份。
 
-[从源码运行](#从源码运行) · [百度网盘设置步骤](HELP.md) · [找回文件](#找回文件) · [使用说明](使用说明.txt)
+[连接百度网盘](#连接百度网盘) · [第一次备份与验收](#第一次备份与验收) · [找回文件](#找回文件) · [使用说明](使用说明.txt)
 
 ## 文件有变化时会发生什么
 
@@ -19,23 +31,6 @@
 例如，上午修改同一篇笔记十次，下午只备份一次，就只会多一份历史版本。两次备份间新建又删除的文件无法找回。改名或移动通常会把旧路径归档，再备份新路径。
 
 > **先确认备份范围。** 每个 Windows 用户配置一个源文件夹。子目录、隐藏文件和笔记软件配置都会上传。请选专门的笔记目录，避免包含密钥、浏览器数据和其他无需上云的内容。程序只从电脑向网盘备份，不会从网盘自动恢复或合并修改。
-
-## 从源码运行
-
-需要 Windows x64、[.NET 10 SDK（Windows x64）](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0) 和自己的百度网盘账号。编译要安装 **SDK**。在另一台电脑运行生成的 EXE 时，需要 **.NET 10 桌面运行时**。
-
-1. 下载 [main 分支源码 ZIP](https://github.com/xlue/NoteBackup/archive/refs/heads/main.zip)，右键选择「全部解压」。也可以用 Git 克隆本仓库。
-2. 进入能看到 `NoteBackup.slnx` 的目录，在资源管理器地址栏输入 `powershell` 并回车。
-3. 依次运行以下命令。第一条应列出 `10.0.x`，第二条成功后，最后一条会打开生成目录。
-
-```powershell
-dotnet --list-sdks
-dotnet publish .\App\NoteBackup.csproj -c Release
-explorer.exe .\App\bin\Release\net10.0-windows\win-x64\publish
-```
-
-4. 把 `NoteBackup.exe` 复制到准备长期使用的位置，放在笔记目录之外。双击打开，选择要备份的文件夹，核对路径后确认。取消选择会退出，不会上传文件。
-5. 回到主窗口，核对路径、文件数量和大小。首次选择会保存在本机，后续启动沿用该目录。当前界面不支持切换源目录，请谨慎确认。
 
 ## 连接百度网盘
 
@@ -91,7 +86,7 @@ explorer.exe .\App\bin\Release\net10.0-windows\win-x64\publish
 
 | 现象 | 处理方法 |
 | --- | --- |
-| 找不到 SDK 或提示缺少桌面运行时 | 检查是否安装了 Windows x64 对应组件。运行 `dotnet --list-runtimes` 查找 `Microsoft.WindowsDesktop.App 10.0` |
+| 下载后只有源码，或旧版提示缺少运行时 | 从[最新版本](https://github.com/xlue/NoteBackup/releases/latest)的 Assets 下载 `NoteBackup.exe`，确认系统为 Windows x64 |
 | 创建应用时提示 `user not auth ,not allow create` | 在开放平台核对当前账号的开发者认证状态。个人使用仍需实名认证 |
 | 回调不匹配或错误 20030 | 逐字核对地址，保存后等待设置生效，再重新发起授权 |
 | 浏览器无法连接本机 | 保持程序打开，检查端口 18763 是否被占用。超过 5 分钟请重新发起授权，已保存的密钥会保留 |
@@ -106,12 +101,15 @@ explorer.exe .\App\bin\Release\net10.0-windows\win-x64\publish
 
 ## 开发与测试
 
-使用 C#、WPF 和 .NET 10。可在支持 .NET 10 的 Visual Studio 中打开 [NoteBackup.slnx](NoteBackup.slnx)，也可在仓库根目录运行以下命令。
+使用 C#、WPF 和 .NET 10。仅自行编译时需安装 [.NET 10 SDK（Windows x64）](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)。克隆仓库或解压[源码 ZIP](https://github.com/xlue/NoteBackup/archive/refs/heads/main.zip)，在包含 [NoteBackup.slnx](NoteBackup.slnx) 的目录中打开 PowerShell。
 
 ```powershell
 dotnet build .\NoteBackup.slnx -c Release
 dotnet run --project .\Tests\NoteBackup.Tests.csproj -c Release --no-build -- --scan --preview
+dotnet publish .\App\NoteBackup.csproj -c Release
 ```
+
+可独立运行的单文件位于 `App\bin\Release\net10.0-windows\win-x64\publish\NoteBackup.exe`。分发时只需这个文件。
 
 测试使用生成的样例文件、模拟网盘和独立的测试设置，覆盖增量上传、历史清理、删除归档、中断恢复、密钥保存和 WPF 帮助窗口。测试期间需要本机端口 18763 可用，请先结束正在进行的授权。测试不会连接真实百度账号或修改正式启动项。
 

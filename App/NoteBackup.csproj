@@ -7,11 +7,13 @@
     <Nullable>enable</Nullable>
     <AssemblyName>NoteBackup</AssemblyName>
     <Product>笔记备份</Product>
-    <Version>1.3.0</Version>
+    <Version>1.3.1</Version>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-    <SelfContained>false</SelfContained>
+    <PublishSelfContained>true</PublishSelfContained>
     <PublishSingleFile>true</PublishSingleFile>
-    <DebugType>embedded</DebugType>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <ApplicationIcon>NoteBackup.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
